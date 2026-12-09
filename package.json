@@ -1,0 +1,37 @@
+{
+  "name": "gamevis-studio",
+  "productName": "GameVis Studio",
+  "version": "1.0.0",
+  "description": "GameVis Studio - standalone spectator visualization",
+  "author": "GameVis",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.gamevis.studio",
+    "productName": "GameVis Studio",
+    "copyright": "GameVis",
+    "files": ["main.js", "app/**/*", "build/icon.png"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "GameVis-Studio-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GameVis Studio",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
